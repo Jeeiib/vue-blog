@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useArticles } from '@/composables/useArticles'
 import { useAuth } from '@/composables/useAuth'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
 
 const props = defineProps({
   id: { type: [String, Number], required: true }
@@ -63,15 +64,11 @@ function handleDelete() {
       </div>
     </article>
 
-    <!-- Confirm dialog (will be replaced by ConfirmDialog component in Task 7) -->
-    <div v-if="showConfirm" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div class="bg-slate-800 border border-white/20 rounded-2xl p-6 max-w-sm mx-4">
-        <p class="text-white mb-6">Supprimer cet article ? Cette action est irréversible.</p>
-        <div class="flex gap-3 justify-end">
-          <button @click="showConfirm = false" class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-4 py-2 border border-white/20 transition-colors">Annuler</button>
-          <button @click="handleDelete" class="bg-rose-600/80 hover:bg-rose-500 text-white rounded-xl px-4 py-2 transition-colors">Confirmer</button>
-        </div>
-      </div>
-    </div>
+    <ConfirmDialog
+      :visible="showConfirm"
+      message="Supprimer cet article ? Cette action est irréversible."
+      @confirm="handleDelete"
+      @cancel="showConfirm = false"
+    />
   </div>
 </template>
