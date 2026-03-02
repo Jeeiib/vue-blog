@@ -17,7 +17,7 @@ function handleLogout() {
 const routeLabels = {
   home: 'Accueil',
   about: 'À propos',
-  admin: 'Administration',
+  admin: 'Rédaction',
   login: 'Connexion',
   'article-detail': 'Article',
   'not-found': '404'
@@ -43,71 +43,92 @@ const breadcrumbs = computed(() => {
 
   return crumbs
 })
+
+const today = new Date().toLocaleDateString('fr-FR', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+})
 </script>
 
 <template>
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-4xl mx-auto px-4">
-      <div class="h-16 flex items-center justify-between">
-        <router-link to="/" class="text-xl font-bold text-white hover:text-violet-400 transition-colors">
-          Vue Blog
-        </router-link>
-
-        <div class="flex items-center gap-3 sm:gap-6">
+  <header class="border-b border-white/5">
+    <!-- Top bar -->
+    <div class="max-w-5xl mx-auto px-6 md:px-10">
+      <div class="flex items-center justify-between py-2 text-xs text-muted tracking-wide uppercase">
+        <span>{{ today }}</span>
+        <div class="flex items-center gap-4 sm:gap-6">
           <router-link
             to="/"
-            class="text-slate-300 hover:text-white transition-colors text-sm"
-            active-class="!text-violet-400"
+            class="hover:text-paper transition-colors"
+            :class="{ 'text-red': route.name === 'home' }"
           >
             Accueil
           </router-link>
           <router-link
             to="/about"
-            class="text-slate-300 hover:text-white transition-colors text-sm"
-            active-class="!text-violet-400"
+            class="hover:text-paper transition-colors"
+            :class="{ 'text-red': route.name === 'about' }"
           >
             À propos
           </router-link>
           <router-link
             v-if="isAdmin"
             to="/admin"
-            class="text-slate-300 hover:text-white transition-colors text-sm"
-            active-class="!text-violet-400"
+            class="hover:text-paper transition-colors"
+            :class="{ 'text-red': route.name === 'admin' }"
           >
-            Admin
+            Rédaction
           </router-link>
           <router-link
             v-if="!isAdmin"
             to="/login"
-            class="text-slate-300 hover:text-white transition-colors text-sm"
-            active-class="!text-violet-400"
+            class="hover:text-paper transition-colors"
+            :class="{ 'text-red': route.name === 'login' }"
           >
             Connexion
           </router-link>
           <button
             v-else
             @click="handleLogout"
-            class="text-slate-300 hover:text-white transition-colors text-sm"
+            class="hover:text-red-light transition-colors"
           >
             Déconnexion
           </button>
         </div>
       </div>
+    </div>
 
-      <!-- Breadcrumb -->
-      <div v-if="breadcrumbs.length > 1" class="pb-2 flex items-center gap-2 text-sm">
+    <!-- Masthead -->
+    <div class="rule-thick max-w-5xl mx-auto mx-6 md:mx-10"></div>
+    <div class="max-w-5xl mx-auto px-6 md:px-10 py-5 text-center">
+      <router-link to="/" class="group">
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-black text-paper tracking-tight leading-none">
+          Le Monde Parodique
+        </h1>
+        <p class="mt-1 text-xs sm:text-sm text-muted italic tracking-widest uppercase">
+          Toute la désinformation, en toute transparence
+        </p>
+      </router-link>
+    </div>
+    <div class="rule-thick max-w-5xl mx-auto mx-6 md:mx-10"></div>
+
+    <!-- Breadcrumb -->
+    <div v-if="breadcrumbs.length > 1" class="max-w-5xl mx-auto px-6 md:px-10 py-2">
+      <div class="flex items-center gap-2 text-xs text-muted">
         <template v-for="(crumb, i) in breadcrumbs" :key="i">
-          <span v-if="i > 0" class="text-slate-600">/</span>
+          <span v-if="i > 0" class="text-white/20">&rsaquo;</span>
           <router-link
             v-if="crumb.to"
             :to="crumb.to"
-            class="text-slate-400 hover:text-white transition-colors"
+            class="hover:text-paper transition-colors uppercase tracking-wider"
           >
             {{ crumb.label }}
           </router-link>
-          <span v-else class="text-slate-300 truncate max-w-xs">{{ crumb.label }}</span>
+          <span v-else class="text-paper/60 truncate max-w-sm">{{ crumb.label }}</span>
         </template>
       </div>
     </div>
-  </nav>
+  </header>
 </template>

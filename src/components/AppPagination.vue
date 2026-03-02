@@ -19,35 +19,37 @@ function goTo(page) {
 </script>
 
 <template>
-  <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-8">
+  <div v-if="totalPages > 1" class="flex items-center justify-center gap-1 mt-12 pt-8 border-t border-white/5">
     <button
       @click="goTo(currentPage - 1)"
       :disabled="currentPage === 1"
-      class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-2 border border-white/20 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+      class="text-muted hover:text-paper text-xs uppercase tracking-[0.2em] px-4 py-2 transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
     >
-      &larr;
+      &larr; Préc.
     </button>
 
-    <button
-      v-for="page in totalPages"
-      :key="page"
-      @click="goTo(page)"
-      :class="[
-        'rounded-xl px-4 py-2 transition-colors',
-        page === currentPage
-          ? 'bg-violet-600 text-white'
-          : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
-      ]"
-    >
-      {{ page }}
-    </button>
+    <div class="flex items-center gap-1 mx-4">
+      <button
+        v-for="page in totalPages"
+        :key="page"
+        @click="goTo(page)"
+        :class="[
+          'w-9 h-9 flex items-center justify-center text-sm font-serif transition-all duration-200',
+          page === currentPage
+            ? 'bg-red text-white font-bold'
+            : 'text-muted hover:text-paper border border-transparent hover:border-white/10'
+        ]"
+      >
+        {{ page }}
+      </button>
+    </div>
 
     <button
       @click="goTo(currentPage + 1)"
       :disabled="currentPage === totalPages"
-      class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-3 py-2 border border-white/20 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+      class="text-muted hover:text-paper text-xs uppercase tracking-[0.2em] px-4 py-2 transition-colors disabled:opacity-20 disabled:cursor-not-allowed"
     >
-      &rarr;
+      Suiv. &rarr;
     </button>
   </div>
 </template>

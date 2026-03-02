@@ -22,36 +22,42 @@ function handleLogin() {
 </script>
 
 <template>
-  <div class="flex justify-center">
-    <div class="w-full max-w-md bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8">
-      <h1 class="text-2xl font-bold text-white mb-6 text-center">Connexion</h1>
+  <div class="flex justify-center pt-12 animate-fade-up">
+    <div class="w-full max-w-sm">
+      <div class="text-center mb-10">
+        <h1 class="font-serif text-3xl font-bold text-paper mb-2">Espace rédaction</h1>
+        <p class="text-muted text-sm italic">Accès réservé aux correspondants</p>
+      </div>
 
-      <form @submit.prevent="handleLogin" class="space-y-4">
+      <form @submit.prevent="handleLogin" class="space-y-6">
         <div>
-          <label class="block text-slate-300 text-sm mb-1">Email</label>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Email</label>
           <input
             v-model="email"
             type="email"
             placeholder="admin@blog.com"
-            class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 placeholder:text-slate-500"
+            class="w-full bg-transparent border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red placeholder:text-white/15 transition-colors"
           />
         </div>
 
         <div>
-          <label class="block text-slate-300 text-sm mb-1">Mot de passe</label>
+          <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Mot de passe</label>
           <input
             v-model="password"
             type="password"
-            placeholder="••••••"
-            class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 placeholder:text-slate-500"
+            placeholder="••••••••"
+            class="w-full bg-transparent border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red placeholder:text-white/15 transition-colors"
           />
         </div>
 
-        <p v-if="error" class="text-rose-400 text-sm">{{ error }}</p>
+        <p v-if="error" class="text-red-light text-sm flex items-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-red"></span>
+          {{ error }}
+        </p>
 
         <button
           type="submit"
-          class="w-full bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2.5 transition-colors font-medium"
+          class="w-full bg-red hover:bg-red-light text-white text-xs uppercase tracking-[0.2em] py-3.5 transition-colors font-medium"
         >
           Se connecter
         </button>

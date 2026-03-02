@@ -5,16 +5,21 @@ const router = useRouter()
 </script>
 
 <template>
-  <div class="flex flex-col items-center justify-center min-h-[60vh] text-center">
-    <div class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-12">
-      <h1 class="text-8xl font-bold text-violet-400 mb-4">404</h1>
-      <p class="text-2xl text-white mb-2">Page non trouvée</p>
-      <p class="text-slate-400 mb-8">Cette page a disparu, un peu comme la stabilité géopolitique mondiale.</p>
+  <div class="flex flex-col items-center justify-center min-h-[65vh] text-center animate-fade-up">
+    <p class="font-serif text-[12rem] sm:text-[16rem] font-black leading-none text-white/[0.03] select-none">
+      404
+    </p>
+    <div class="-mt-24 sm:-mt-32 relative">
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-paper mb-3">Page introuvable</h1>
+      <p class="text-muted text-sm max-w-md mx-auto mb-8 italic">
+        Cette page a disparu des radars, un peu comme la stabilité géopolitique mondiale.
+        Nos correspondants sont sur le terrain.
+      </p>
       <button
         @click="router.push('/')"
-        class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-6 py-3 transition-colors"
+        class="bg-red hover:bg-red-light text-white text-xs uppercase tracking-[0.2em] px-6 py-3 transition-colors"
       >
-        Retour à l'accueil
+        Retour aux dépêches
       </button>
     </div>
   </div>

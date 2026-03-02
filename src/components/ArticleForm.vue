@@ -26,57 +26,57 @@ function handleSubmit() {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit" class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 space-y-4">
-    <h3 class="text-lg font-bold text-white">
-      {{ article ? 'Modifier l\'article' : 'Nouvel article' }}
+  <form @submit.prevent="handleSubmit" class="border border-white/10 p-6 sm:p-8 space-y-5">
+    <h3 class="font-serif text-xl font-bold text-paper">
+      {{ article ? 'Modifier la dépêche' : 'Nouvelle dépêche' }}
     </h3>
 
     <div>
-      <label class="block text-slate-300 text-sm mb-1">Titre</label>
+      <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Titre</label>
       <input
         v-model="titre"
         type="text"
         required
-        class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 placeholder:text-slate-500"
+        class="w-full bg-transparent border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red placeholder:text-white/15 transition-colors"
       />
     </div>
 
     <div>
-      <label class="block text-slate-300 text-sm mb-1">Contenu</label>
+      <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Contenu</label>
       <textarea
         v-model="contenu"
-        rows="5"
+        rows="6"
         required
-        class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 placeholder:text-slate-500 resize-y"
+        class="w-full bg-transparent border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red placeholder:text-white/15 transition-colors resize-y"
       ></textarea>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
       <div>
-        <label class="block text-slate-300 text-sm mb-1">Auteur</label>
+        <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Auteur</label>
         <input
           v-model="auteur"
           type="text"
           required
-          class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500 placeholder:text-slate-500"
+          class="w-full bg-transparent border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red placeholder:text-white/15 transition-colors"
         />
       </div>
       <div>
-        <label class="block text-slate-300 text-sm mb-1">Catégorie</label>
+        <label class="block text-[10px] uppercase tracking-[0.2em] text-muted mb-2">Rubrique</label>
         <select
           v-model="categorie"
-          class="w-full bg-white/5 border border-white/10 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500"
+          class="w-full bg-ink border border-white/10 text-paper px-4 py-3 text-sm focus:outline-none focus:border-red transition-colors"
         >
-          <option v-for="cat in categories" :key="cat" :value="cat" class="bg-slate-800">{{ cat }}</option>
+          <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
         </select>
       </div>
     </div>
 
-    <div class="flex gap-3 pt-2">
-      <button type="submit" class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2 transition-colors">
-        Sauvegarder
+    <div class="flex gap-4 pt-3">
+      <button type="submit" class="bg-red hover:bg-red-light text-white text-xs uppercase tracking-[0.15em] px-5 py-2.5 transition-colors">
+        Publier
       </button>
-      <button type="button" @click="emit('cancel')" class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-4 py-2 border border-white/20 transition-colors">
+      <button type="button" @click="emit('cancel')" class="text-muted hover:text-paper text-xs uppercase tracking-[0.15em] border border-white/10 px-5 py-2.5 hover:border-white/30 transition-all">
         Annuler
       </button>
     </div>

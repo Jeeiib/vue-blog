@@ -38,9 +38,17 @@ const filteredArticles = computed(() => {
   return result.sort((a, b) => new Date(b.date) - new Date(a.date))
 })
 
-const paginatedArticles = computed(() => {
-  const start = (currentPage.value - 1) * 3
-  return filteredArticles.value.slice(start, start + 3)
+const heroArticle = computed(() => filteredArticles.value[0] || null)
+
+const restArticles = computed(() => {
+  const start = currentPage.value === 1 ? 1 : (currentPage.value - 1) * 3 - 2
+  const end = currentPage.value === 1 ? 4 : start + 3
+  return filteredArticles.value.slice(start, end)
+})
+
+const totalForPagination = computed(() => {
+  if (filteredArticles.value.length <= 1) return 0
+  return filteredArticles.value.length - 1
 })
 
 watch(searchQuery, () => {
@@ -50,48 +58,63 @@ watch(searchQuery, () => {
 
 <template>
   <div>
-    <div class="flex items-center justify-between gap-4 mb-8">
-      <h1 class="text-2xl sm:text-3xl font-bold text-white">Actualités</h1>
+    <!-- Section header -->
+    <div class="flex items-end justify-between gap-4 mb-6 animate-fade-up">
+      <div>
+        <p class="text-red text-[10px] font-bold uppercase tracking-[0.3em] mb-2">Édition du jour</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-paper">Les dernières dépêches</h2>
+      </div>
       <button
         v-if="isAdmin"
         @click="router.push({ name: 'admin' })"
-        class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2 transition-colors text-sm"
+        class="shrink-0 bg-red hover:bg-red-light text-white text-xs uppercase tracking-[0.15em] px-4 py-2 transition-colors"
       >
-        + Nouvel article
+        + Article
       </button>
     </div>
 
-    <SearchBar v-model="searchQuery" class="mb-6" />
+    <SearchBar v-model="searchQuery" class="mb-8 animate-fade-up" style="animation-delay: 0.1s" />
 
-    <div class="flex flex-wrap gap-2 mb-8">
+    <!-- Category filters -->
+    <div class="flex flex-wrap gap-2 mb-10 animate-fade-up" style="animation-delay: 0.15s">
       <button
         v-for="cat in categories"
         :key="cat"
         @click="setCategory(cat)"
         :class="[
-          'rounded-full px-4 py-1.5 text-sm transition-colors',
+          'text-[10px] uppercase tracking-[0.2em] px-4 py-1.5 transition-all duration-200 border',
           activeCategory === cat
-            ? 'bg-violet-600 text-white'
-            : 'bg-white/10 text-slate-300 hover:bg-white/20 border border-white/20'
+            ? 'bg-red border-red text-white'
+            : 'border-white/10 text-muted hover:border-white/30 hover:text-paper'
         ]"
       >
         {{ cat }}
       </button>
     </div>
 
-    <div v-if="paginatedArticles.length" class="grid gap-6 md:grid-cols-2">
-      <ArticleCard
-        v-for="article in paginatedArticles"
-        :key="article.id"
-        :article="article"
-      />
+    <div v-if="filteredArticles.length">
+      <!-- Hero article -->
+      <div v-if="heroArticle && currentPage === 1" class="mb-2 animate-fade-up" style="animation-delay: 0.2s">
+        <ArticleCard :article="heroArticle" :featured="true" />
+      </div>
+
+      <!-- Rest of articles -->
+      <div class="animate-fade-up" style="animation-delay: 0.3s">
+        <ArticleCard
+          v-for="article in restArticles"
+          :key="article.id"
+          :article="article"
+        />
+      </div>
     </div>
-    <div v-else class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8 text-center">
-      <p class="text-slate-300">Aucun article trouvé.</p>
+
+    <div v-else class="py-20 text-center animate-fade-in">
+      <p class="font-serif text-2xl text-paper/30 italic">Aucun article trouvé</p>
+      <p class="text-muted text-sm mt-2">Les archives restent silencieuses sur ce sujet.</p>
     </div>
 
     <AppPagination
-      :total-items="filteredArticles.length"
+      :total-items="totalForPagination"
       :items-per-page="3"
       :current-page="currentPage"
       @update:current-page="currentPage = $event"

@@ -28,36 +28,56 @@ function handleDelete() {
 </script>
 
 <template>
-  <div v-if="article">
+  <div v-if="article" class="max-w-3xl mx-auto">
+    <!-- Back -->
     <button
       @click="router.back()"
-      class="bg-white/10 hover:bg-white/20 text-white rounded-xl px-4 py-2 border border-white/20 transition-colors mb-6"
+      class="text-muted hover:text-paper text-xs uppercase tracking-[0.2em] mb-8 transition-colors inline-flex items-center gap-2"
     >
-      &larr; Retour
+      <span>&larr;</span> Retour aux dépêches
     </button>
 
-    <article class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-8">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="bg-violet-500/20 text-violet-300 rounded-full px-3 py-1 text-sm">
+    <article class="animate-fade-up">
+      <!-- Meta -->
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-red text-white text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1">
           {{ article.categorie }}
         </span>
-        <span class="text-slate-400 text-sm">{{ article.date }}</span>
+        <span class="text-muted text-xs tracking-wider uppercase">{{ article.date }}</span>
       </div>
 
-      <h1 class="text-3xl font-bold text-white mb-4">{{ article.titre }}</h1>
-      <p class="text-slate-400 mb-6">Par {{ article.auteur }}</p>
-      <div class="text-slate-200 leading-relaxed whitespace-pre-line">{{ article.contenu }}</div>
+      <!-- Title -->
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-black text-paper leading-[1.1] mb-6">
+        {{ article.titre }}
+      </h1>
 
-      <div v-if="isAdmin" class="flex gap-3 mt-8 pt-6 border-t border-white/10">
+      <!-- Author -->
+      <div class="flex items-center gap-3 mb-8 pb-8 border-b border-white/10">
+        <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-serif font-bold text-paper text-sm">
+          {{ article.auteur.charAt(0) }}
+        </div>
+        <div>
+          <p class="text-paper text-sm font-medium">{{ article.auteur }}</p>
+          <p class="text-muted text-xs">Correspondant spécial</p>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="text-paper/80 text-lg leading-[1.9] font-light whitespace-pre-line">
+        <span class="font-serif text-5xl font-bold text-red float-left mr-3 mt-1 leading-none">{{ article.contenu.charAt(0) }}</span>{{ article.contenu.slice(1) }}
+      </div>
+
+      <!-- Admin actions -->
+      <div v-if="isAdmin" class="flex gap-4 mt-12 pt-8 border-t border-white/10">
         <button
           @click="router.push({ name: 'admin', query: { edit: article.id } })"
-          class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2 transition-colors text-sm"
+          class="text-muted hover:text-paper text-xs uppercase tracking-[0.2em] border border-white/10 px-5 py-2.5 hover:border-white/30 transition-all"
         >
           Modifier
         </button>
         <button
           @click="showConfirm = true"
-          class="bg-rose-600/80 hover:bg-rose-500 text-white rounded-xl px-4 py-2 transition-colors text-sm"
+          class="text-red-light hover:text-white hover:bg-red text-xs uppercase tracking-[0.2em] border border-red/30 px-5 py-2.5 hover:border-red transition-all"
         >
           Supprimer
         </button>
