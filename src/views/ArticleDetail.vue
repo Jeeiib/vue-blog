@@ -51,6 +51,14 @@ function handleDelete() {
         {{ article.titre }}
       </h1>
 
+      <!-- Image -->
+      <img
+        v-if="article.image"
+        :src="article.image"
+        :alt="article.titre"
+        class="w-full h-64 sm:h-96 object-cover mb-8 opacity-70"
+      />
+
       <!-- Author -->
       <div class="flex items-center gap-3 mb-8 pb-8 border-b border-white/10">
         <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center font-serif font-bold text-paper text-sm">
