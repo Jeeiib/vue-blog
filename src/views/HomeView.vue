@@ -13,9 +13,9 @@ const { articles, categories, searchArticles } = useArticles()
 const { isAdmin } = useAuth()
 
 const searchQuery = ref('')
-const currentPage = ref(1)
 
 const activeCategory = computed(() => route.query.category || null)
+const currentPage = computed(() => parseInt(route.query.page) || 1)
 
 function setCategory(cat) {
   if (cat === activeCategory.value) {
@@ -23,7 +23,10 @@ function setCategory(cat) {
   } else {
     router.push({ query: { category: cat } })
   }
-  currentPage.value = 1
+}
+
+function setPage(page) {
+  router.push({ query: { ...route.query, page: page > 1 ? page : undefined } })
 }
 
 const filteredArticles = computed(() => {
@@ -52,7 +55,7 @@ const totalForPagination = computed(() => {
 })
 
 watch(searchQuery, () => {
-  currentPage.value = 1
+  setPage(1)
 })
 </script>
 
@@ -117,7 +120,7 @@ watch(searchQuery, () => {
       :total-items="totalForPagination"
       :items-per-page="3"
       :current-page="currentPage"
-      @update:current-page="currentPage = $event"
+      @update:current-page="setPage($event)"
     />
   </div>
 </template>
