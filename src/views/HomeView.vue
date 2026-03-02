@@ -41,9 +41,9 @@ const filteredArticles = computed(() => {
 const heroArticle = computed(() => filteredArticles.value[0] || null)
 
 const restArticles = computed(() => {
-  const start = currentPage.value === 1 ? 1 : (currentPage.value - 1) * 3 - 2
-  const end = currentPage.value === 1 ? 4 : start + 3
-  return filteredArticles.value.slice(start, end)
+  const nonHero = filteredArticles.value.slice(1)
+  const start = (currentPage.value - 1) * 3
+  return nonHero.slice(start, start + 3)
 })
 
 const totalForPagination = computed(() => {
