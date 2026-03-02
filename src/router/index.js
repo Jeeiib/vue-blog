@@ -42,4 +42,14 @@ const router = createRouter({
   }
 })
 
+router.beforeEach((to, from, next) => {
+  const isAuthenticated = localStorage.getItem('isAdmin') === 'true'
+
+  if (to.meta.requiresAuth && !isAuthenticated) {
+    next({ name: 'login', query: { redirect: to.fullPath } })
+  } else {
+    next()
+  }
+})
+
 export default router

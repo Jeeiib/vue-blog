@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useArticles } from '@/composables/useArticles'
+import { useAuth } from '@/composables/useAuth'
 import ArticleCard from '@/components/ArticleCard.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import AppPagination from '@/components/AppPagination.vue'
@@ -9,6 +10,7 @@ import AppPagination from '@/components/AppPagination.vue'
 const route = useRoute()
 const router = useRouter()
 const { articles, categories, searchArticles } = useArticles()
+const { isAdmin } = useAuth()
 
 const searchQuery = ref('')
 const currentPage = ref(1)
@@ -50,6 +52,13 @@ watch(searchQuery, () => {
   <div>
     <div class="flex items-center justify-between mb-8">
       <h1 class="text-3xl font-bold text-white">Actualités</h1>
+      <button
+        v-if="isAdmin"
+        @click="router.push({ name: 'admin' })"
+        class="bg-violet-600 hover:bg-violet-500 text-white rounded-xl px-4 py-2 transition-colors text-sm"
+      >
+        + Nouvel article
+      </button>
     </div>
 
     <SearchBar v-model="searchQuery" class="mb-6" />

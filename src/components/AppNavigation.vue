@@ -1,5 +1,14 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { useRouter } from 'vue-router'
+import { useAuth } from '@/composables/useAuth'
+
+const router = useRouter()
+const { isAdmin, logout } = useAuth()
+
+function handleLogout() {
+  logout()
+  router.push('/')
+}
 </script>
 
 <template>
@@ -25,12 +34,28 @@ import { RouterLink } from 'vue-router'
           À propos
         </router-link>
         <router-link
+          v-if="isAdmin"
+          to="/admin"
+          class="text-slate-300 hover:text-white transition-colors text-sm"
+          active-class="!text-violet-400"
+        >
+          Admin
+        </router-link>
+        <router-link
+          v-if="!isAdmin"
           to="/login"
           class="text-slate-300 hover:text-white transition-colors text-sm"
           active-class="!text-violet-400"
         >
           Connexion
         </router-link>
+        <button
+          v-else
+          @click="handleLogout"
+          class="text-slate-300 hover:text-white transition-colors text-sm"
+        >
+          Déconnexion
+        </button>
       </div>
     </div>
   </nav>
