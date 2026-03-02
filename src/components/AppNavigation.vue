@@ -53,7 +53,7 @@ const breadcrumbs = computed(() => {
           Vue Blog
         </router-link>
 
-        <div class="flex items-center gap-6">
+        <div class="flex items-center gap-3 sm:gap-6">
           <router-link
             to="/"
             class="text-slate-300 hover:text-white transition-colors text-sm"

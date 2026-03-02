@@ -65,8 +65,8 @@ function confirmDelete() {
 
 <template>
   <div>
-    <div class="flex items-center justify-between mb-8">
-      <h1 class="text-3xl font-bold text-white">Dashboard Administration</h1>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Dashboard Administration</h1>
       <button
         v-if="!showForm"
         @click="openCreate"

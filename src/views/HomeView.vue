@@ -50,8 +50,8 @@ watch(searchQuery, () => {
 
 <template>
   <div>
-    <div class="flex items-center justify-between mb-8">
-      <h1 class="text-3xl font-bold text-white">Actualités</h1>
+    <div class="flex items-center justify-between gap-4 mb-8">
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Actualités</h1>
       <button
         v-if="isAdmin"
         @click="router.push({ name: 'admin' })"

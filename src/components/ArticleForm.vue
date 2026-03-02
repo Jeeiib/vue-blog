@@ -51,7 +51,7 @@ function handleSubmit() {
       ></textarea>
     </div>
 
-    <div class="grid grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         <label class="block text-slate-300 text-sm mb-1">Auteur</label>
         <input
